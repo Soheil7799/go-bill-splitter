@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{.title}}</title>
+</head>
+<body>
+    <h1>{{.title}}</h1>
+    
+    <form action="/submit" method="POST">
+        <p>Item Name: <input type="text" name="item_name" required></p>
+        <p>Price: <input type="number" name="item_price" step="0.01" required></p>
+        <p><button type="submit">Add Item</button></p>
+    </form>
+    
+    {{if .submitted_item}}
+        <h2>You added:</h2>
+        <p>Item: {{.submitted_item}}</p>
+        <p>Price: €{{.submitted_price}}</p>
+    {{end}}
+</body>
+</html>
