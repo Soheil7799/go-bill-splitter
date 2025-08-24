@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{.title}}</title>
+</head>
+<body>
+    <h1>{{.title}}</h1>
+    <p>Here's how the bill is split:</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Original Price</th>
+                {{range $personIndex, $bill := .bills}}
+                <th>{{$bill.PersonName}}</th>
+                {{end}}
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Loop through all items -->
+            {{$firstBill := index .bills 0}}
+            {{range $itemIndex, $item := $firstBill.Items}}
+            <tr>
+                <td class="item-name">{{$item.Name}}</td>
+                <td class="original-price">€{{printf "%.2f" .OriginalPrice}}</td>
+                {{range $personIndex, $bill := $.bills}}
+                    {{$personItem := index $bill.Items $itemIndex}}
+                    <td class="person-price {{if eq $personItem.Price 0.0}}zero-price{{end}}">
+                        €{{printf "%.2f" $personItem.Price}}
+                    </td>
+                {{end}}
+            </tr>
+            {{end}}
+            
+            <!-- Total row -->
+            <tr class="total-row">
+                <td><strong>TOTAL</strong></td>
+                <td></td>
+                {{range .bills}}
+                <td><strong>€{{printf "%.2f" .Total}}</strong></td>
+                {{end}}
+            </tr>
+        </tbody>
+    </table>
+    
+    <a href="/" class="back-btn">Start New Bill</a>
+    
+    <!-- Debug info (you can remove this later) -->
+    <div style="margin-top: 30px; color: #666; font-size: 12px;">
+        <p>Debug: {{len .bills}} people in results</p>
+    </div>
+</body>
+</html>
