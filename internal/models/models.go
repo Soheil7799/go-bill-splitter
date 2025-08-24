@@ -2,9 +2,10 @@
 package models
 
 type Item struct {
-	Name  string
-	Price float64
-	Split int
+	Name          string
+	OriginalPrice float64
+	Price         float64
+	Split         int
 }
 
 type Payee struct {
