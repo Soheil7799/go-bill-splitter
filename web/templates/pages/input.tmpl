@@ -19,8 +19,13 @@
         <p>Item: {{.Name}}</p>
         <p>Price: €{{.Price}}</p>
     {{end}}
+    
+
+    <form action="/assign" method="GET">
     {{if .total}}
     <p>Your total is: {{.total}}</p>
     {{end}}
+    <p><button type="submit">Finish</button></p>
+    </form>
 </body>
 </html>
