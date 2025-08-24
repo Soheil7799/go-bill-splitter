@@ -11,11 +11,13 @@
         <p>Price: <input type="number" name="item_price" step="0.01" required></p>
         <p><button type="submit">Add Item</button></p>
     </form>
-    
-    {{if .submitted_item}}
-        <h2>You added:</h2>
-        <p>Item: {{.submitted_item}}</p>
-        <p>Price: €{{.submitted_price}}</p>
+
+    <h2>You added:</h2>
+    {{/* <p>Debug: {{len .items}} items total</p> */}}
+    {{range .items}}
+    {{/* <p>Debug: Item exists - {{.Name}} costs {{.Price}}</p> */}}
+        <p>Item: {{.Name}}</p>
+        <p>Price: €{{.Price}}</p>
     {{end}}
 </body>
 </html>

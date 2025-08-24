@@ -2,6 +2,7 @@ package main
 
 import (
 	"net/http"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
 )
@@ -14,14 +15,30 @@ func main() {
 			"title": "Input list",
 		})
 	})
+	type Item struct {
+		Name  string
+		Price float64
+	}
+
+	var Items []Item
 	router.POST("/submit", func(ctx *gin.Context) {
-		price := ctx.PostForm("item_price")
-		name := ctx.PostForm("item_name")
+		var new Item
+		var err error
+		new.Price, err = strconv.ParseFloat(ctx.PostForm("item_price"), 64)
+		if err != nil {
+			// here will be the error template with appropiate message for broken conversion
+			panic("could not change the price")
+		}
+
+		new.Name = ctx.PostForm("item_name")
+		Items = append(Items, new)
+
+		// fmt.Printf("Received name: '%s'\n", new.Name)
+		// fmt.Printf("Received price string: '%f'\n", new.Price)
 
 		ctx.HTML(http.StatusOK, "input.tmpl", gin.H{
-			"title":           "Add Grocery Items",
-			"submitted_item":  name,
-			"submitted_price": price,
+			"title": "Add Grocery Items",
+			"items": Items,
 		})
 	})
 	router.GET("/", func(ctx *gin.Context) {
