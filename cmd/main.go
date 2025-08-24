@@ -4,6 +4,8 @@ import (
 	"net/http"
 	"strconv"
 
+	"github.com/Soheil7799/go-bill-splitter/internal/models"
+	"github.com/Soheil7799/go-bill-splitter/internal/services"
 	"github.com/gin-gonic/gin"
 )
 
@@ -15,14 +17,10 @@ func main() {
 			"title": "Input list",
 		})
 	})
-	type Item struct {
-		Name  string
-		Price float64
-	}
 
-	var Items []Item
+	var Items []models.Item
 	router.POST("/submit", func(ctx *gin.Context) {
-		var new Item
+		var new models.Item
 		var err error
 		new.Price, err = strconv.ParseFloat(ctx.PostForm("item_price"), 64)
 		if err != nil {
@@ -39,6 +37,7 @@ func main() {
 		ctx.HTML(http.StatusOK, "input.tmpl", gin.H{
 			"title": "Add Grocery Items",
 			"items": Items,
+			"total": services.CalculateTotal(Items),
 		})
 	})
 	router.GET("/", func(ctx *gin.Context) {

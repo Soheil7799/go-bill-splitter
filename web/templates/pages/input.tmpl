@@ -19,5 +19,8 @@
         <p>Item: {{.Name}}</p>
         <p>Price: €{{.Price}}</p>
     {{end}}
+    {{if .total}}
+    <p>Your total is: {{.total}}</p>
+    {{end}}
 </body>
 </html>
