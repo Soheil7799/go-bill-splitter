@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{.title}}</title>
+</head>
+<body>
+    <h1>{{.title}}</h1>
+    
+    <form action="/form" method="POST">
+        <p>Name: <input type="text" name="item_name" required></p>
+        <p><button type="submit">Add Item</button></p>
+    </form>
+
+    <h2>Payees:</h2>
+    <form action="/names" method="GET">
+    {{range .persons}}
+        <p>Item: {{.Name}}</p>
+    {{end}}
+    <p><button type="submit">Finish</button></p>
+    </form>
+</body>
+</html>
