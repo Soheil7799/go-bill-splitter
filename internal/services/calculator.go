@@ -16,12 +16,14 @@ func CalculatePerPerson(persons []models.Payee, items []models.Item) []models.Bi
 	for _, person := range persons {
 		var bill models.Bill
 		var newItem models.Item
+
 		var total float64
 		bill.PersonName = person.Name
 		for _, item := range items {
 			isFound := false
 			// search for all items in person items
 			for _, pItem := range person.Items {
+				newItem.OriginalPrice = item.OriginalPrice
 				// if item is found we split the price and add
 				if item.Name == pItem.Name {
 					isFound = true
@@ -42,6 +44,7 @@ func CalculatePerPerson(persons []models.Payee, items []models.Item) []models.Bi
 
 		}
 		bill.Total = total
+
 		result = append(result, bill)
 	}
 	return result
