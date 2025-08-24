@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{.title}}</title>
+</head>
+<body>
+    <h1>{{.title}}</h1>
+    <p>Check the boxes to assign items to people:</p>
+    
+    <form action="/assign" method="POST">
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Price</th>
+                    {{range $personIndex, $person := .persons}}
+                    <th>{{$person.Name}}</th>
+                    {{end}}
+                </tr>
+            </thead>
+            <tbody>
+                {{range $itemIndex, $item := .items}}
+                <tr>
+                    <td class="item-name">{{$item.Name}}</td>
+                    <td class="price">€{{printf "%.2f" $item.Price}}</td>
+                    {{range $personIndex, $person := $.persons}}
+                    <td>
+                        <input type="checkbox" 
+                               name="item_{{$itemIndex}}_person_{{$personIndex}}" 
+                               value="1">
+                    </td>
+                    {{end}}
+                </tr>
+                {{end}}
+            </tbody>
+        </table>
+        
+        <button type="submit" class="submit-btn">Calculate Bill Split</button>
+    </form>
+    
+    <!-- Debug info (you can remove this later) -->
+    <div style="margin-top: 30px; color: #666; font-size: 12px;">
+        <p>Debug: {{len .items}} items, {{len .persons}} people</p>
+    </div>
+</body>
+</html>
