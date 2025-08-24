@@ -12,14 +12,14 @@ import (
 func main() {
 	router := gin.Default()
 	router.LoadHTMLGlob("./web/templates/**/*")
-	router.GET("/input", func(ctx *gin.Context) {
+	router.GET("/form", func(ctx *gin.Context) {
 		ctx.HTML(http.StatusOK, "input.tmpl", gin.H{
 			"title": "Input list",
 		})
 	})
 
 	var Items []models.Item
-	router.POST("/submit", func(ctx *gin.Context) {
+	router.POST("/form", func(ctx *gin.Context) {
 		var new models.Item
 		var err error
 		new.Price, err = strconv.ParseFloat(ctx.PostForm("item_price"), 64)
