@@ -57,6 +57,7 @@ func (app *application) routes() {
 	ph := handlers.NewPersonHandler()
 	ih := handlers.NewItemHandler()
 	ah := handlers.NewAssignmentHandler(app.db)
+	rh := handlers.NewResetHandler()
 
 	app.router.GET("/people", ph.ShowPersons)
 	app.router.POST("/people", ph.AddPerson)
@@ -66,6 +67,8 @@ func (app *application) routes() {
 
 	app.router.GET("/assign", ah.ShowAssignment)
 	app.router.POST("/assign", ah.CalculateAssignments)
+
+	app.router.GET("/reset", rh.ClearSession)
 
 	app.router.GET("/", func(c *gin.Context) {
 		c.Redirect(http.StatusMovedPermanently, "/people")
