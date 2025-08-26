@@ -20,7 +20,7 @@ type Purchase struct {
 }
 
 type PurchaseDB struct {
-	db *gorm.DB
+	DB *gorm.DB // Changed from 'db' to 'DB' to be exported
 }
 
 // Functions to help json <-> text conversion in gorm
@@ -59,13 +59,13 @@ func (pdb *PurchaseDB) InsertPurchase(payerName string, purchaseDate time.Time, 
 		SplitDetailsTemp: splitDetails,
 	}
 
-	result := pdb.db.Create(purchase)
+	result := pdb.DB.Create(purchase) // Changed from pdb.db to pdb.DB
 	return result.Error
 }
 
 // GetAllPurchases - Read all purchase records from the database
 func (pdb *PurchaseDB) GetAllPurchases() ([]Purchase, error) {
 	var purchases []Purchase
-	result := pdb.db.Find(&purchases)
+	result := pdb.DB.Find(&purchases) // Changed from pdb.db to pdb.DB
 	return purchases, result.Error
 }
